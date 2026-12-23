@@ -577,3 +577,81 @@ OpenAI의 일반 광고 정책상 다음 영역은 현재 불허되거나 강하
 - https://developers.openai.com/ads/campaign-management
 - https://help.openai.com/en/articles/20001212-creating-ads-for-chatgpt-ads
 - https://openai.com/policies/ad-policies/
+
+## 2026-12-21 변경 요약: 국내 종합몰의 제품 피드 광고 제안
+
+### 1) 새로 학습한 사실
+- 공식 국가별 이용 가능 목록에 Korea가 Available로 표시되며, 캠페인 도움말의 원화 기본 최소 일예산은 25,000원이다. 계정별 입찰·기능 자격 및 심사는 별도다.
+- 제품 피드 캠페인은 Ads Manager의 Tools > Feeds에서 CSV/TXT 직접 업로드, 호스팅 HTTPS URL, SFTP로 상품을 가져오는 기능이 공식 안내되어 있다. API/SFTP는 자동화 방법 중 하나이므로 개발이 모든 광고주의 필수 선행조건이라고 설명하지 않는다.
+- 광고그룹별 상품 필터 및 맞춤 라벨을 사용하고, 하나의 상품 광고 템플릿에서 상품명·가격·이미지·목적지 등을 불러온다. 단일 상품 카드 또는 상품 캐러셀은 자동 선택된다. 신규 제품 피드 캠페인의 위치 설정은 국가 단위다. 전환 최적화형 제품 피드 광고는 개발자 가이드상 클릭 과금이며 활성 표준 이벤트 하나가 필요하다.
+- 광고 관리자에서 생성한 피드는 베타 기간 유료 광고용이며 자연 상품 추천으로 자동 연동되지 않는다. 자연 쇼핑 노출 목적은 Business Hub의 커머스 상품 피드를 별도로 검토한다. 커머스 표준 파일의 기본 대상은 미국이며 추가 국가와 통화의 연동은 OpenAI 승인 범위를 확인해야 한다.
+
+### 2) 기존 지식에서 수정할 점
+- 이전의 국내 셀프서비스 미확인 및 API/SFTP 필수 설명은 최신 공식 문서로 위와 같이 보정한다. 한국의 일반 광고 자격을 제품 피드·커머스의 계정별 활성화 보장으로 확대하지 않는다.
+- 종합몰이라는 이유로 모든 SKU가 광고 가능한 것은 아니다. 한국에서는 건강기능식품·보충제 및 소비자 의료기기 등 불허 품목, 보험 등 선별 승인 품목과 해당 랜딩의 정책 적합성을 구분한다. 광고 피드 전체를 무조건 업로드하지 않는다.
+
+### 3) 실무 적용 원칙
+- W쇼핑과 같이 방송 기간에 가격·재고가 변하는 종합몰은 광고 가능한 품목에 한해 상품 ID, 이름, 설명, 브랜드, 실판매자, 공개 상세 URL·이미지 URL, 가격·재고 및 대상국을 정합성 있게 추출한다. 선택적 광고 적격 플래그와 맞춤 라벨, 옵션 ID, 행사 가격·배송·리뷰 정보를 적절히 활용한다. 업로드 상태와 실제 게재 상품 리포트는 구분한다.
+- 파일로 연동을 시험한 다음 반복 갱신이 필요하면 호스팅 URL 또는 SFTP 자동화를 검토한다. 가격·품절 변경을 최신 상태로 반영하고 구매 완료 이벤트 order_created 및 주문금액·통화, 중복 방지, 외부 분석용 UTM을 점검한다.
+- 원화 25,000원은 기본 캠페인 일예산이지 월 최소 계약 또는 확정 지출액이 아니다. 하루 2배·일요일~토요일 주간 최대 7배 페이싱을 설명하고, 확정 총비용이 중요하면 총예산 옵션과 캠페인 자격을 별도 확인한다.
+- 가비아CNS 대행수수료 10%는 사용자 제시 사업 조건이며 플랫폼 요금이 아니다. 국내 과세 대행용역의 VAT 10%는 수수료 공급가액에 적용한다. OpenAI의 한국 매체비 VAT 및 세금계산서 발급 여부는 현재 공개 광고 청구 문서로 확정하지 못했으므로 청구 프로필·실제 인보이스와 회계팀을 통해 확인한다.
+
+### 4) 제안서/리포트 문장 예시
+> W쇼핑의 광고 가능 상품을 제품 피드로 연동해 고객이 상품을 탐색·비교하는 대화 상황에서 관련 상품을 스폰서 광고로 노출합니다. 상품별 구매 성과를 비교하면서 광고 상품 범위와 예산을 조정하겠습니다.
+
+### 5) 다음 확인 필요사항
+- W쇼핑의 국내 제품 피드 활성화·지원 목표/입찰, 상품별 심사, 기존 EP 변환 및 갱신 가능 여부, 광고 크롤러 접속, 구매 추적, 결제 및 매체비 세무 처리. 자연 쇼핑용 커머스 피드의 한국 연동은 별도 확인한다.
+- OpenAI 광고 약관 제3.3~3.4는 요금과 적용 세금을 구분하고 관련 법에 따른 거래세 및 세금 식별번호 처리를 명시한다. 한국 계정의 실제 세율·세금계산서 발급까지 확정한 조항은 아니다. https://openai.com/ko-KR/policies/advertising-terms/
+- 공식 출처(2026-12-21 확인): https://help.openai.com/en/articles/20001245-ads-manager-availability-by-country ; https://help.openai.com/en/articles/20001210-creating-campaigns-for-chatgpt-ads ; https://help.openai.com/en/articles/20001268-creating-campaigns-from-product-feeds-in-ads-manager ; https://developers.openai.com/ads/product-feeds ; https://developers.openai.com/commerce/specs/file-upload/products ; https://developers.openai.com/commerce/guides/submit-product-feeds ; https://openai.com/policies/ad-policies/ ; https://help.openai.com/en/articles/20001534-troubleshooting-onboarding-and-policy-issues-in-ads-manager ; https://help.openai.com/en/articles/20001216-billing-and-payments-for-chatgpt-ads
+
+## 2026-12-23 변경 요약: 제품 피드 수와 캠페인·광고그룹 구조
+
+### 1) 새로 학습한 사실
+- 한 광고계정에 복수 피드 목록 조회·생성이 가능하다. 제품 피드 캠페인은 생성 시 한 피드 ID를 연결하고 이후 연결 피드·캠페인 목표를 변경할 수 없다. 그룹은 캠페인의 피드를 상속하고 상품 필터를 적용한다.
+- 하나의 논리 피드도 여러 SFTP 파일로 구성할 수 있으며 각 상품은 파일 전체에서 한 번씩 포함해야 한다. 복수 피드 생성과 한 피드의 물리 파일 분할은 별개다.
+- 브랜드·카테고리·가격·상품 ID·지원되는 ads_metadata 라벨로 상품을 나눈다. 입찰 및 상품 선택은 그룹 단위, 예산·일정·목표는 캠페인 단위다.
+- 상품 인사이트는 노출·클릭·비용 등을 제공하며 보관 범위는 약 30일이다. 상품별 구매·ROAS의 제공 여부를 별도 확인하고, 그룹 판매 성과와 자사 주문 데이터로 교차 분석한다.
+
+### 2) 기존 지식에서 수정할 점
+- 카테고리마다 EP가 필수라는 전제를 두지 않는다. 단일 피드를 상품 필터로 나눠 여러 캠페인·그룹에서 활용한다. 한 캠페인의 하위 그룹이 서로 다른 피드를 사용하는 구조는 지원하지 않는다.
+- 상품 수만으로 구조를 과도하게 세분화하거나 성과 향상·학습 통합을 단정하지 않는다. 그룹별 독립 예산 보장이 필요하면 캠페인 분리가 필요하다.
+
+### 3) 실무 적용 원칙
+- 종합몰은 광고 가능하고 가격·재고를 관리할 수 있는 상품을 단일 마스터 피드로 구축한다. 상품군·상시/행사·우선순위 등의 라벨로 필요 시 상호 배타적인 상품 세트를 구성한다.
+- 초기 월 150~300만원이면 구매 캠페인 1개와 소수의 주력 상품군 그룹을 우선 검토한다. 별도 예산이 필요한 방송 기획전·상이한 목표·일정·피드가 있다면 캠페인을 추가한다.
+- 독립 데이터 시스템이나 다른 재고·가격 갱신 조건 때문에 필요한 때만 물리 피드 분리를 검토한다. 중복 상품의 무계획 운영을 피하되 플랫폼 중복금지 정책으로 단정하지 않는다.
+
+### 4) 제안서/리포트 문장 예시
+> 상품 정보를 하나의 피드로 연동하고 상품군 및 운영 목적별로 광고그룹을 구성합니다. 상시 판매와 별도 예산이 필요한 기획전은 캠페인으로 분리하여 관리할 수 있습니다.
+
+### 5) 다음 확인 필요사항
+- W쇼핑의 제품 피드 활성화, 복수 피드 생성 한도, 필터·라벨 지원 범위 및 입찰·상품별 성과 리포트를 실제 계정에서 확인한다.
+- 공식 출처(2026-12-23 확인): https://developers.openai.com/ads/product-feeds ; https://help.openai.com/en/articles/20001268-creating-campaigns-from-product-feeds-in-ads-manager ; https://help.openai.com/en/articles/20001210-creating-campaigns-for-chatgpt-ads ; https://developers.openai.com/ads/reporting ; https://developers.openai.com/ads/reference/resources/ad_groups/methods/create_ad_group
+
+### 2026-12-23 추가 확인: 피드 갱신·상품 선택·캐러셀·입찰
+
+- 직접 CSV/TXT 업로드의 Keep products from expiring 설정은 최신 업로드 파일을 매일 재처리하는 기능이지 판매몰 DB의 변경을 자동 수집하는 기능이 아니다. Hosted URL은 최신 데이터 파일을 제공하는 HTTPS 주소, SFTP는 광고주 시스템이 OpenAI 서버에 파일을 전송하는 방법이다. SFTP 접속 권한 발급만으로 자동 갱신되지 않으므로 파일 생성·예약 전송·처리 결과 확인을 구현해야 한다. 갱신 주기 및 반영 시간은 실제 연동에서 검증한다.
+- Delta API는 최초 처리된 피드의 기존 상품 ID를 대상으로 상품명·가격·재고만 부분 갱신한다. 신규 상품·설명·이미지·맞춤 라벨 등은 전체 파일 갱신을 기본으로 검토한다. 요청 수락과 실제 게재 반영 완료는 별개이며, 원본 EP도 동일하게 갱신한다. 기존 상품명을 바꾸더라도 ID는 유지한다.
+- 전체 피드 교체 기능은 지원 계정에서만 사용하며 누락 상품을 삭제할 수 있으므로 활성화 전 전체 파일의 완전성과 갱신 오류 대응을 검증한다. 품절 상품은 명시적으로 out_of_stock 처리한다.
+- 맞춤 라벨은 상품 선택용 필터 값이지 검색 키워드 또는 타겟팅 신호 자체가 아니다. ads_metadata의 지원 키를 계정에서 확정하고 기존 product_category·brand·price 등 필드를 중복 라벨링하지 않는다. 운영 유형, 상품 우선순위, 수익성 구간, 방송/기획전 식별 등 실제 운영 결정을 바꾸는 분류를 우선한다. 복수 필터는 AND 조건으로 적용한다.
+- 제품 피드형 소재의 단일 카드/상품 캐러셀은 플랫폼이 자동 선택하며, 광고그룹에서 대상 상품을 모두 골랐다고 모든 상품이 캐러셀에 동시 표시되는 것은 아니다. 동일 그룹 내 적격 관련 상품 일부가 함께 표시될 수 있다. 일반 다중 이미지 광고의 수동 이미지 등록 방식과 구분한다.
+- 광고그룹 API는 context_hints 입력 필드와 product_set을 제공한다. 피드 캠페인의 실제 관리자 UI 및 계정 지원 여부는 확인하며, 상품군별 필요한 상황·용도 중심의 짧은 힌트로 테스트한다. 강제 검색 일치 또는 상품 필터 대체 수단으로 보지 않는다.
+- 그룹별 입찰 방법은 지원 계정에 따라 Maximize results, 목표 CPA/CPC 또는 수동 입찰이 가능하다. 구매 최적화의 목표 CPA·상한 입찰과 CPC 과금 단가는 동일 개념이 아니다. 자동입찰은 결과 수를 목표로 하며 순이익·ROAS를 자동 보장하지 않는다. 캠페인 일예산을 공유하되 그룹별 별도 지출 할당이 필요한 경우 별도 캠페인을 만든다.
+- 공식 근거: https://help.openai.com/en/articles/20001268-creating-campaigns-from-product-feeds-in-ads-manager ; https://developers.openai.com/ads/product-feeds ; https://developers.openai.com/commerce/specs/file-upload/products ; https://developers.openai.com/ads/reference/resources/ad_groups/methods/create_ad_group ; https://help.openai.com/en/articles/20001425-maximize-results-bid-strategy-in-ads-manager
+
+### 2026-12-23 추가 확인: 제품 피드 학습·기획전 운영
+
+- 공식 광고 도움말과 개발자 가이드에서 제품 피드의 학습 완료 최소 일수·최소 전환 수·예산 증감률·중단 후 학습 초기화 기준은 확인되지 않았다. Meta의 주 50건 또는 20% 변경 관행을 OpenAI 규칙으로 설명하지 않는다. 전환 최적화 공식 안내는 충분한 전환 신호와 측정 정상화, 큰 변경 전 충분한 성과량 검토, 여러 설정의 동시 변경 회피를 강조한다.
+- 운영 제안에서는 상시 캠페인에 2~4주 관찰 기간을 확보하고 약 7일 단위 중간 검토를 권장할 수 있다. 이는 대행 운영 계획이지 학습 완료를 보장하는 공식 기준이 아니다. 전환 귀속 보고에 약 24~48시간 걸릴 수 있다는 점과 구매 지연을 감안한다.
+- 정상 상품의 가격·재고 갱신은 유지해야 하며 품절·행사 종료·잘못된 랜딩·전환 측정 장애는 즉시 대응한다. 상품 ID를 유지한다. 피드 갱신 자체가 학습을 초기화한다거나 전혀 영향을 주지 않는다는 공식 근거는 없으므로 일반 동기화와 대규모 상품 세트 변경을 구분한다. 예산·입찰·상품 필터·힌트의 변경은 하나씩 적용하고 시점을 기록한다. 소재 직접 변경은 재심사를 유발할 수 있다.
+- 기획전에 독립 예산·기간이 있으면 상시 캠페인과 분리하고 같은 피드의 행사 라벨을 활용한다. 비슷한 행사 유형이면 기존 구조 재활용을 검토하되 학습 승계·보존을 약속하지 않는다. 초단기 기획전은 사전 승인 및 피드·측정 준비를 하고 결과를 행사별로 평가하며 학습완료를 전제하지 않는다.
+- Maximize Results(클릭/전환 최대화)는 공식 개발자 문서상 캠페인 일예산을 요구한다. 총예산형은 호환 입찰 방식 및 계정 자격이 필요하다. 목표 CPA와 실제 지출 상한을 구분하며 일예산은 평균값으로 설정한다. 원화 기본 일예산 25,000원 및 주간 페이싱은 학습 기준과 무관하다.
+- 공식 근거: https://help.openai.com/en/articles/20001412-creating-conversion-optimized-campaigns-in-ads-manager ; https://developers.openai.com/ads/bidding-and-budgets ; https://developers.openai.com/ads/troubleshooting ; https://help.openai.com/en/articles/20001214-measuring-campaign-performance-in-ads-manager ; https://help.openai.com/en/articles/20001413-daily-budgets-and-spending-limits-for-chatgpt-ads
+
+### 2026-12-23 추가 확인: 기획전 종료·전환 리포트 해석
+
+- 광고 중지 설정의 전달에 시간이 걸려 일부 경우 최대 24시간 동안 게재 및 과금이 이어질 수 있다는 공식 결제 FAQ가 있다. 일시중지를 즉시 차단하는 수단으로 보장하지 않는다. 방송·기획전 종료 시에는 사전 일정 설정, 행사 가격 및 재고 갱신, 상품 상세페이지의 실제 판매 조건과 적용 상태를 함께 점검한다.
+- 최신 Ads Manager 측정 도움말은 전환 합계에 선택된 기여기간 내 클릭 후 전환과 적격 조회 후 전환이 함께 포함될 수 있다고 설명한다. 개발자 리포트의 기본 기여기간은 클릭 30일, 조회 1일이며 별도로 분리 조회 가능하다. 앞선 VTA 미합산을 모든 보고서에 일반화하지 않는다. 구매 최적화형 제품 피드의 공식 클릭 과금 및 최적화 조건과 보고서 표시 기여기간을 구분한다. GA4 및 실제 주문 DB와 비교할 때 기여기간, 조회 후 전환 포함 여부, 광고 상호작용일/전환일 기준을 통일한다.
+- 제품 피드 가이드와 캠페인 일반 도움말의 세부 지역 지원 설명이 상충한다. W쇼핑은 대한민국 단위 타겟을 기본 설정으로 하고 세부 지역 지원 여부는 실제 계정에서 확인한다.
+- 상품 탭은 실제 광고 노출 데이터가 생긴 상품을 나타낸다. 피드 업로드 성공·심사 통과·필터 적용 상품 수·실제 노출 상품 수를 혼동하지 않는다. 상품 리포트는 약 30일 보관 범위를 고려해 정기적으로 내려받는다.
+- 공식 근거: https://help.openai.com/en/articles/20001216-billing-and-payments-for-chatgpt-ads ; https://help.openai.com/en/articles/20001214-measuring-campaign-performance-in-ads-manager ; https://developers.openai.com/ads/reporting ; https://help.openai.com/en/articles/20001268-creating-campaigns-from-product-feeds-in-ads-manager ; https://help.openai.com/en/articles/20001210-creating-campaigns-for-chatgpt-ads
